@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<title>ฝึกภาษาจีน ชื่อแผนกและบทสนทนาในที่ทำงาน</title>
+<title>ฝึกภาษาจีน</title>
 <meta name="claude:search" content="Chinese vocabulary practice web app in Thai. Has flashcards, a dialogue reading mode with toggleable pinyin and translation, a quiz, and zh-CN text-to-speech at normal and slow speed, including word-by-word playback. Covers company department names and a self-introduction conversation. Similar to a flashcard and language-drill app.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Sarabun:wght@400;500;600&display=swap">
@@ -28,7 +28,7 @@ nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .fc .py{font-size:1.4rem;color:var(--ac)}
 .tools{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;flex-wrap:wrap}
 .line{padding:14px 0;border-bottom:1px solid var(--bd)}
-.line:last-child{border:0}
+.line:last-child{border-bottom:0}
 .spk{font-size:.85rem;color:var(--mut);margin-bottom:4px}
 .sent{font-size:1.5rem;display:flex;flex-wrap:wrap;gap:2px 4px;align-items:flex-end}
 .w{display:inline-flex;flex-direction:column;align-items:center;padding:2px 4px;border-radius:6px;cursor:pointer}
@@ -158,7 +158,7 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{mode=b.dataset
 
 // Flashcard
 let flips=V.map(()=>false);
-const fcIn=i=>{const v=V[i],f=flips[i];return `<div class="mut" style="align-self:flex-start;font-family:inherit">${i+1}</div><div class="big">${v[0]}</div>${f?`<div class="py">${v[1]}</div><div>${v[2]}</div><div style="font-family:inherit">${v[3]}</div>`:`<div class="mut" style="font-family:inherit">แตะเพื่อพลิก</div>`}<div class="row" style="font-family:inherit">${sp(v[0])}</div>`};
+const fcIn=i=>{const v=V[i],f=flips[i];return `<div class="mut" style="align-self:flex-start;font-family:inherit">${i+1}</div><div class="big">${v[0]}</div><div class="py">${v[1]}</div>${f?`<div>${v[2]}</div><div style="font-family:inherit">${v[3]}</div>`:`<div class="mut" style="font-family:inherit">แตะเพื่อพลิก</div>`}<div class="row" style="font-family:inherit">${sp(v[0])}</div>`};
 const fab=()=>flips.every(x=>x)?"พลิกกลับทั้งหมด":"พลิกการ์ดทั้งหมด";
 function fc(){const all=flips.every(x=>x);
 app.innerHTML=`<div class="tools" style="margin:0 0 10px"><span class="mut">${V.length} ใบ</span><button class="btn p" id="fa">${fab()}</button></div><div style="display:grid;gap:10px">${V.map((v,i)=>`<div class="card fc zh" style="min-height:0;padding:14px" data-i="${i}">${fcIn(i)}</div>`).join("")}</div>`;
@@ -168,45 +168,46 @@ $("#fa").onclick=()=>{flips=flips.map(()=>!all);fc()}}
 // Dialogue
 const o={py:true,th:true,tr:true};
 const KEY="zh-practice-v2";
-function save(){try{localStorage.setItem(KEY,JSON.stringify({cfg,o}))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({cfg}))}catch(e){}}
 (function(){try{const s=JSON.parse(localStorage.getItem(KEY));if(!s)return;
-["py","th","tr"].forEach(k=>{if(s.o&&typeof s.o[k]==="boolean")o[k]=s.o[k]});
 const c=s.cfg;if(c)["a","b"].forEach(k=>{const x=c[k];if(!x)return;if(Number.isInteger(x.n)&&NAMES[x.n])cfg[k].n=x.n;if(Number.isInteger(x.dept)&&V[x.dept])cfg[k].dept=x.dept})}catch(e){}})();
 function dl(){
 save();
 const D=getD();
-app.innerHTML=`<div class="card">${cfgHtml()}<div class="row" style="margin-bottom:8px">
-<label><input type="checkbox" id="o1" ${o.py?"checked":""}>พินอิน</label>
-<label><input type="checkbox" id="o2" ${o.th?"checked":""}>คำอ่านไทย</label>
-<label><input type="checkbox" id="o3" ${o.tr?"checked":""}>คำแปล</label>
-<button class="btn" id="all">▶ อ่านทั้งบท</button></div>
-<div class="mut">แตะที่คำเพื่อฟังเสียงเฉพาะคำนั้น (ช้าลง = กดค้างไม่ได้ ใช้ปุ่ม Slow ของประโยคแทน)</div>
+app.innerHTML=`<div class="card">${cfgHtml()}<div class="mut" style="margin-bottom:4px">แตะที่คำเพื่อฟังเสียงเฉพาะคำนั้น</div>
 ${D.map((l,i)=>{const t=l.w.map(x=>x[0]).join("");return`<div class="line" id="l${i}"><div class="spk">${l.s}</div>
 <div class="sent zh ${o.py?"":"hid"}">${l.w.map((x,j)=>P.includes(x[0])||C.includes(x[0])?`<span>${x[0]}</span>`:`<span class="w" onclick="say('${x[0]}',1.0,this)"><small>${x[1]}</small>${x[0]}</span>`).join("")}</div>
 <div class="${o.th?"":"hid"}"><div class="th">${l.th}</div></div><div class="${o.tr?"":"hid"}"><div class="tr">${l.tr}</div></div>
 <div class="row" style="margin-top:6px">${sp(t)}</div></div>`}).join("")}</div>`;
-["py","th","tr"].forEach((k,i)=>$("#o"+(i+1)).onchange=e=>{o[k]=e.target.checked;dl()});
-bindCfg();
-$("#all").onclick=()=>{speechSynthesis.cancel();D.forEach(l=>{const u=new SpeechSynthesisUtterance(l.w.map(x=>x[0]).join(""));u.lang="zh-CN";if(voice)u.voice=voice;u.rate=.8;speechSynthesis.speak(u)})}}
+bindCfg()}
 
 // Quiz
-let sc=0,n=0,cur=null,done=false;
+let qd=[],sc=0,lg=[],done=false;
+function qreset(list){qd=sh(list||V);sc=0;lg=[]}
 function qz(){
-const v=V[Math.random()*V.length|0],key=3;
+if(!qd.length)qreset();
+if(lg.length>=qd.length)return qend();
+const v=qd[lg.length],N=qd.length;
 const q=`<div class="qh">${v[0]}</div><div class="qp">${v[1]}</div><div class="qt">${v[2]}</div><div class="mut">แปลว่าอะไร?</div>`;
-const wrong=sh(V.filter(x=>x!==v)).slice(0,3);
-const opts=sh([v,...wrong]);
-cur={v,key};done=false;
-app.innerHTML=`<div class="card"><div class="tools" style="margin:0 0 8px"><span class="mut">คะแนน ${sc} / ${n}</span><span class="row">${sp(v[0])}</span></div>
-<div class="q">${q}</div><div class="opts">${opts.map(x=>`<button class="opt ${key===0?"zh":""}" data-v="${x[0]}">${x[key]}</button>`).join("")}</div>
-<div class="tools"><span id="fb" class="mut"></span><button class="btn p" id="nq" style="visibility:hidden">ข้อต่อไป →</button></div></div>`;
-document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(done)return;done=true;n++;
-const ok=b.dataset.v===v[0];if(ok)sc++;
-document.querySelectorAll(".opt").forEach(x=>{if(x.dataset.v===v[0])x.classList.add("ok")});
-if(!ok)b.classList.add("no");
-$("#fb").textContent=ok?"ถูกต้อง":`เฉลย: ${v[0]} · ${v[1]} · ${v[3]}`;
-$("#nq").style.visibility="visible";say(v[0],1.0)});
+const opts=sh([v,...sh(V.filter(x=>x!==v)).slice(0,3)]);
+done=false;
+app.innerHTML=`<div class="card"><div class="tools" style="margin:0 0 8px"><span class="mut">ข้อ ${lg.length+1} / ${N} · ถูก ${sc}</span><span class="row">${sp(v[0])}</span></div>
+<div class="q">${q}</div><div class="opts">${opts.map(x=>`<button class="opt" data-v="${x[0]}">${x[3]}</button>`).join("")}</div>
+<div id="ans" style="margin-top:14px"></div>
+<div class="tools"><button class="btn" id="rv">ดูเฉลย</button><button class="btn p" id="nq" style="visibility:hidden">${lg.length+1<N?"ข้อต่อไป →":"ดูสรุปผล →"}</button></div></div>`;
+const reveal=pick=>{if(done)return;done=true;const ok=pick===v[0];if(ok)sc++;lg.push({v,pick,ok});
+document.querySelectorAll(".opt").forEach(x=>{if(x.dataset.v===v[0])x.classList.add("ok");else if(x.dataset.v===pick)x.classList.add("no")});
+$("#ans").innerHTML=`<div style="color:${ok?"var(--ok)":"var(--no)"};font-weight:600">${ok?"ถูกต้อง":pick?"ยังไม่ถูก":"เฉลย"}</div><div><span class="zh" style="font-size:1.2rem">${v[0]}</span> · <span style="color:var(--ac)">${v[1]}</span> · ${v[2]} · ${v[3]}</div>`;
+$("#nq").style.visibility="visible";$("#rv").style.display="none";if(ok||!pick)say(v[0],1.0)};
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>reveal(b.dataset.v));
+$("#rv").onclick=()=>reveal(null);
 $("#nq").onclick=qz}
+function qend(){const N=qd.length,bad=lg.filter(r=>!r.ok).map(r=>r.v);
+app.innerHTML=`<div class="card"><div class="q"><div class="qh" style="font-size:2.4rem">${sc} / ${N}</div><div class="mut">คะแนนรวม · เฉลยทุกข้อ</div></div>
+<div style="margin-top:14px">${lg.map(r=>`<div class="line" style="border-left-color:${r.ok?"var(--ok)":"var(--no)"};padding-top:10px;padding-bottom:10px"><div class="row" style="justify-content:space-between"><span><span class="zh" style="font-size:1.2rem">${r.v[0]}</span> <span style="color:var(--ac)">${r.v[1]}</span> · ${r.v[2]}</span><b style="color:${r.ok?"var(--ok)":"var(--no)"}">${r.ok?"ถูก":"ผิด"}</b></div><div>${r.v[3]}</div>${r.ok?"":`<div class="mut">คำตอบของคุณ: ${r.pick?V.find(x=>x[0]===r.pick)[3]:"ดูเฉลย"}</div>`}</div>`).join("")}</div>
+<div class="tools">${bad.length?`<button class="btn" id="rw">ทำเฉพาะข้อที่ผิด (${bad.length})</button>`:"<span></span>"}<button class="btn p" id="rs">ทำใหม่ทั้งหมด</button></div></div>`;
+$("#rs").onclick=()=>{qreset();qz()};
+if(bad.length)$("#rw").onclick=()=>{qreset(bad);qz()}}
 
 function render(){mode==="fc"?fc():mode==="dl"?dl():qz()}
 render();
