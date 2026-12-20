@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<title>ฝึกภาษาจีน 部门 · แผนกและบทสนทนา</title>
+<title>ฝึกภาษาจีน ชื่อแผนกและบทสนทนาในที่ทำงาน</title>
 <meta name="claude:search" content="Chinese vocabulary practice web app in Thai. Has flashcards, a dialogue reading mode with toggleable pinyin and translation, a quiz, and zh-CN text-to-speech at normal and slow speed, including word-by-word playback. Covers company department names and a self-introduction conversation. Similar to a flashcard and language-drill app.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Sarabun:wght@400;500;600&display=swap">
@@ -108,28 +108,41 @@ const V=[
 ["计算机技术部","jìsuànjī jìshùbù","จี้-ซ่วน-จี จี้-ซู่-ปู้","แผนกเทคโนโลยีคอมพิวเตอร์"],
 ["机械制图部","jīxiè zhìtúbù","จี-เซี่ย จื้อ-ถู-ปู้","แผนกเขียนแบบเครื่องกล"]];
 const C=",，",P="？！。，";
-const cfg={dept:8,a:{zh:"浩天",py:"Hàotiān",rd:"ห้าว-เทียน",th:"ฮ่าวเทียน"},b:{zh:"林天安",th:"หลิน เทียนอัน"}};
+const NAMES=[
+["小林","Xiǎolín","เสี่ยว-หลิน","เสี่ยวหลิน"],
+["丽莎","Lìshā","ลี่-ซา","ลิซ่า"],
+["勇毅","Yǒng Yì","หย่ง อี้","หย่ง อี้","พัท"],
+["浩天","Hào Tiān","ฮ่าว-เทียน","ฮ่าวเทียน","แซ็ค"],
+["皓天","Hào Tiān","ฮ่าว-เทียน","ฮ่าวเทียน","ชินจัง"],
+["青林","Qīng Lín","ชิง หลิน","ชิง หลิน","เบสท์"],
+["美安","Měi Ān","เม่ย์-อัน","เม่ย์อัน","มิ้นท์"],
+["青云","Qīng Yún","ชิง-หยุน","ชิงหยุน","อั่งเปา"],
+["摸鱼","Mō Yú","มอ-ยวี๋","มอยวี๋","เอ็ม"],
+["武霖","Wǔ Lín","อู่ หลิน","อู่ หลิน","หรั่ง"],
+["諸葛亮","Zhūgě Liàng","จู-เก๋อ-เลี่ยง","จูเก๋อเลี่ยง","แม็ก"],
+["白云霆","Bái Yúntíng","ไป๋ อวิ๋น-ถิง","ไป๋ อวิ๋นถิง","โอม"],
+["林天安","Lín Tiān'ān","หลิน เทียน-อัน","หลิน เทียนอัน","นัด"],
+["魏雨安","Wèi Yǔ'ān","เว่ย อวี่-อัน","เว่ย อวี่อัน","คาบิว"],
+["朱欣妍","Zhū Xīnyán","จู ซิน-เหยียน","จู ซินเหยียน","นุส"],
+["柏轩","Bó Xuān","โป๋ เซวียน","โป๋ เซวียน","พีเค"]];
+const cfg={a:{n:0,dept:8},b:{n:1,dept:8}};
 let so=false;
-function getD(){const d=V[cfg.dept],a=cfg.a,b=cfg.b,dw=[d[0],d[1]],m=d[3],A=`${a.zh} (${a.th})`,B=`${b.zh} (${b.th})`;
+function getD(){const A0=NAMES[cfg.a.n],B0=NAMES[cfg.b.n],da=V[cfg.a.dept],db=V[cfg.b.dept],same=cfg.a.dept===cfg.b.dept,
+A=`${A0[0]} (${A0[3]})`,B=`${B0[0]} (${B0[3]})`;
+const w3=[["我","wǒ"],["叫","jiào"],[A0[0],A0[1]],["，",""]].concat(same?[["也","yě"]]:[]).concat([["是","shì"],[da[0],da[1]],["的","de"],["。",""]]);
 return[
 {s:A,w:[["请问","qǐngwèn"],["，",""],["你","nǐ"],["在","zài"],["哪个","nǎge"],["部门","bùmén"],["工作","gōngzuò"],["？",""]],th:"ฉิ่ง-เวิ่น, หนี่ จ้าย หน่า-เก้อ ปู้-เหมิน กง-จั้ว?",tr:"ขอถาม คุณอยู่แผนกไหนครับ?"},
-{s:B,w:[["我","wǒ"],["是","shì"],dw,["的","de"],["，",""],["你","nǐ"],["呢","ne"],["？",""]],th:`หว่อ ซื่อ ${d[2]} เตอะ, หนี่ เนอะ?`,tr:`ผมอยู่${m} คุณล่ะ?`},
-{s:A,w:[["我","wǒ"],["叫","jiào"],[a.zh,a.py],["，",""],["也","yě"],["是","shì"],dw,["的","de"],["。",""]],th:`หว่อ เจี้ยว ${a.rd}, เหยี่ย ซื่อ ${d[2]} เตอะ`,tr:`ผมชื่อ${a.th} อยู่${m}เหมือนกันครับ`},
+{s:B,w:[["我","wǒ"],["是","shì"],[db[0],db[1]],["的","de"],["，",""],["你","nǐ"],["呢","ne"],["？",""]],th:`หว่อ ซื่อ ${db[2]} เตอะ, หนี่ เนอะ?`,tr:`ผมอยู่${db[3]} คุณล่ะ?`},
+{s:A,w:w3,th:`หว่อ เจี้ยว ${A0[2]}, ${same?"เหยี่ย ":""}ซื่อ ${da[2]} เตอะ`,tr:`ผมชื่อ${A0[3]} อยู่${da[3]}${same?"เหมือนกัน":""}ครับ`},
 {s:B,w:[["很","hěn"],["高兴","gāoxìng"],["认识","rènshi"],["你","nǐ"],["！",""]],th:"เหิ่น เกา-ซิ่ง เริ่น-ซื่อ หนี่!",tr:"ดีใจมากที่ได้รู้จักคุณ!"},
 {s:A,w:[["我","wǒ"],["也","yě"],["很","hěn"],["高兴","gāoxìng"],["认识","rènshi"],["你","nǐ"],["！",""]],th:"หว่อ เหยีย เหิ่น เกา-ซิ่ง เริ่น-ซื่อ หนี่!",tr:"ผมก็ดีใจมากที่ได้รู้จักคุณเช่นกัน!"}]}
-function cfgHtml(){const a=cfg.a,b=cfg.b,f=(id,p,v)=>`<input class="in" id="${id}" placeholder="${p}" value="${v}">`;
-return `<details ${so?"open":""} ontoggle="so=this.open" style="margin-bottom:10px"><summary class="btn" style="display:inline-block">ตั้งค่าบทสนทนา</summary><div style="display:grid;gap:8px;margin-top:10px"><label>แผนก <select class="in" id="cd">${V.map((v,i)=>v[4]?"":`<option value="${i}" ${i===cfg.dept?"selected":""}>${v[0]} · ${v[3]}</option>`).join("")}</select></label>
-<div class="mut">ผู้พูดคนที่ 1 (แนะนำชื่อตัวเองในประโยคที่ 3)</div><div class="row">${f("ca1","ชื่อจีน",a.zh)}${f("ca2","พินอิน",a.py)}</div><div class="row">${f("ca3","คำอ่านไทย",a.rd)}${f("ca4","ชื่อที่แสดง (ไทย)",a.th)}</div>
-<div class="mut">ผู้พูดคนที่ 2</div><div class="row">${f("cb1","ชื่อจีน",b.zh)}${f("cb2","ชื่อที่แสดง (ไทย)",b.th)}</div></div></details>`}
-function bindCfg(){const g=id=>document.getElementById(id),cl=s=>s.replace(/['"<>\\`$]/g,"").trim();
-g("cd").onchange=e=>{cfg.dept=+e.target.value;dl()};
-[["ca1","a","zh"],["ca2","a","py"],["ca3","a","rd"],["ca4","a","th"],["cb1","b","zh"],["cb2","b","th"]].forEach(([id,k,f])=>g(id).onchange=e=>{cfg[k][f]=cl(e.target.value)||cfg[k][f];dl()})}
-const D0=[
-{s:"浩天 (ฮ่าวเทียน)",w:[["请问","qǐngwèn"],["，",""],["你","nǐ"],["在","zài"],["哪个","nǎge"],["部门","bùmén"],["工作","gōngzuò"],["？",""]],th:"ฉิ่ง-เวิ่น, หนี่ จ้าย หน่า-เก้อ ปู้-เหมิน กง-จั้ว?",tr:"ขอถาม คุณอยู่แผนกไหนครับ?"},
-{s:"林天安 (หลิน เทียนอัน)",w:[["我","wǒ"],["是","shì"],["计算机技术部","jìsuànjī jìshùbù"],["的","de"],["，",""],["你","nǐ"],["呢","ne"],["？",""]],th:"หว่อ ซื่อ จี้-ซ่วน-จี จี้-ซู่-ปู้ เตอะ, หนี่ เนอะ?",tr:"ผมอยู่แผนกเทคโนโลยีคอมพิวเตอร์ คุณล่ะ?"},
-{s:"浩天 (ฮ่าวเทียน)",w:[["我","wǒ"],["叫","jiào"],["浩天","Hàotiān"],["，",""],["也","yě"],["是","shì"],["计算机技术部","jìsuànjī jìshùbù"],["的","de"],["。",""]],th:"หว่อ เจี้ยว ห้าว-เทียน, เหยี่ย ซื่อ จี้-ซ่วน-จี จี้-ซู่-ปู้ เตอะ",tr:"ผมชื่อฮ่าวเทียน อยู่แผนกเทคโนโลยีคอมพิวเตอร์เหมือนกันครับ"},
-{s:"林天安 (หลิน เทียนอัน)",w:[["很","hěn"],["高兴","gāoxìng"],["认识","rènshi"],["你","nǐ"],["！",""]],th:"เหิ่น เกา-ซิ่ง เริ่น-ซื่อ หนี่!",tr:"ดีใจมากที่ได้รู้จักคุณ!"},
-{s:"浩天 (ฮ่าวเทียน)",w:[["我","wǒ"],["也","yě"],["很","hěn"],["高兴","gāoxìng"],["认识","rènshi"],["你","nǐ"],["！",""]],th:"หว่อ เหยีย เหิ่น เกา-ซิ่ง เริ่น-ซื่อ หนี่!",tr:"ผมก็ดีใจมากที่ได้รู้จักคุณเช่นกัน!"}];
+function cfgHtml(){
+const nm=c=>NAMES.map((n,i)=>`<option value="${i}" ${i===c?"selected":""}>${n[0]} · ${n[3]}${n[4]?" ("+n[4]+")":""}</option>`).join("");
+const dp=c=>V.map((v,i)=>`<option value="${i}" ${i===c?"selected":""}>${v[0]} · ${v[3]}</option>`).join("");
+const sp2=(t,i,k)=>`<div class="mut">${t}</div><div class="row"><label style="flex:1">ชื่อ <select class="in" id="${k}n">${nm(cfg[k].n)}</select></label><label style="flex:1">แผนก <select class="in" id="${k}d">${dp(cfg[k].dept)}</select></label></div>`;
+return `<details ${so?"open":""} ontoggle="so=this.open" style="margin-bottom:10px"><summary class="btn" style="display:inline-block">ตั้งค่าบทสนทนา</summary><div style="display:grid;gap:10px;margin-top:10px">${sp2("ผู้พูดคนที่ 1",0,"a")}${sp2("ผู้พูดคนที่ 2",1,"b")}</div></details>`}
+function bindCfg(){const g=id=>document.getElementById(id);
+[["an","a","n"],["ad","a","dept"],["bn","b","n"],["bd","b","dept"]].forEach(([id,k,f])=>g(id).onchange=e=>{cfg[k][f]=+e.target.value;dl()})}
 const $=s=>document.querySelector(s),app=$("#app");
 let voice=null;
 function pick(){const v=speechSynthesis.getVoices();voice=v.find(x=>x.lang==="zh-CN")||v.find(x=>/^zh/i.test(x.lang))||null;$("#warn").style.display=voice||!v.length?"none":"block"}
@@ -154,12 +167,11 @@ $("#fa").onclick=()=>{flips=flips.map(()=>!all);fc()}}
 
 // Dialogue
 const o={py:true,th:true,tr:true};
-const KEY="zh-practice-v1";
+const KEY="zh-practice-v2";
 function save(){try{localStorage.setItem(KEY,JSON.stringify({cfg,o}))}catch(e){}}
 (function(){try{const s=JSON.parse(localStorage.getItem(KEY));if(!s)return;
 ["py","th","tr"].forEach(k=>{if(s.o&&typeof s.o[k]==="boolean")o[k]=s.o[k]});
-const c=s.cfg;if(c){if(Number.isInteger(c.dept)&&V[c.dept])cfg.dept=c.dept;
-[["a",["zh","py","rd","th"]],["b",["zh","th"]]].forEach(([k,fs])=>fs.forEach(f=>{const t=c[k]&&c[k][f];if(typeof t==="string"){const x=t.replace(/['"<>\\`$]/g,"").trim();if(x)cfg[k][f]=x}}))}}catch(e){}})();
+const c=s.cfg;if(c)["a","b"].forEach(k=>{const x=c[k];if(!x)return;if(Number.isInteger(x.n)&&NAMES[x.n])cfg[k].n=x.n;if(Number.isInteger(x.dept)&&V[x.dept])cfg[k].dept=x.dept})}catch(e){}})();
 function dl(){
 save();
 const D=getD();
